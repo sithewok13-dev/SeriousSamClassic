@@ -1,0 +1,31 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Serious Sam: The First Encounter",
+  "system": "PC (Windows)",
+  "type": "port",
+  "project": "Sam FE (Serious Sam Classic for iOS)",
+  "status": "released",
+  "targets": [
+    "iOS"
+  ],
+  "toolchain": "Serious Engine 1 (SeriousSamClassic)",
+  "approach": "Croteam's released Serious Engine 1 source, built for iOS with touch controls",
+  "maintainers": [
+    {
+      "name": "sithewok13-dev",
+      "link": "https://github.com/sithewok13-dev"
+    }
+  ],
+  "links": [
+    {
+      "label": "Install page",
+      "url": "https://sithewok13-dev.github.io/serious-sam/"
+    }
+  ],
+  "tags": [
+    "iphone",
+    "touch-controls",
+    "sideloading"
+  ],
+  "notes": "Two apps, Sam FE and Sam SE. Touch controls, weapon wheel, camera with selfies and Action Freeze, LAN multiplayer (little tested). Bring your own game files."
+}
