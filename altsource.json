@@ -24,6 +24,17 @@
       ],
       "versions": [
         {
+          "version": "0.1.43",
+          "buildVersion": "43",
+          "marketingVersion": "build 43",
+          "date": "2026-12-20T03:27:25Z",
+          "localizedDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+          "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussam-ios.ipa",
+          "size": 8141369,
+          "sha256": "22b9905912c1fabba466fb11224b74ecd08fdd6c34413027ed4e45f52abd131e",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.1.42",
           "buildVersion": "42",
           "marketingVersion": "ios-v0.4",
@@ -54,11 +65,11 @@
           "NSLocalNetworkUsageDescription": "Multiplayer finds, hosts and joins games on your Wi-Fi."
         }
       },
-      "version": "0.1.42",
-      "versionDate": "2026-11-17T02:58:24Z",
-      "versionDescription": "New since ios-v0.3, in both apps, Sam FE and Sam SE:\n- Drawing through Metal\n- 120 frames a second\n- LOOK, a speed for looking around by dragging\n- The cheat's LEVEL opens a list of the levels\n- Sound with the phone on silent\n- Fixed: in a network game, a player who joined someone else's game couldn't look around\n- Which build is this?\n- The apps now need iOS 15 or newer\n\nFull notes: https://github.com/sithewok13-dev/SeriousSamClassic/releases/tag/ios-v0.4",
-      "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-v0.4/serioussam-ios.ipa",
-      "size": 8141550
+      "version": "0.1.43",
+      "versionDate": "2026-12-20T03:27:25Z",
+      "versionDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+      "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussam-ios.ipa",
+      "size": 8141369
     },
     {
       "name": "Sam SE",
@@ -77,6 +88,17 @@
         "https://raw.githubusercontent.com/sithewok13-dev/SeriousSamClassic/ios/docs/ios/screenshots/se-cannon-beheaded.jpg"
       ],
       "versions": [
+        {
+          "version": "0.1.43",
+          "buildVersion": "43",
+          "marketingVersion": "build 43",
+          "date": "2026-12-20T03:27:25Z",
+          "localizedDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+          "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussamse-ios.ipa",
+          "size": 8406771,
+          "sha256": "8c8f6ed2462e6588bab0bad6860cdc944d0ccb214c32b21bffe293c9fed19aa2",
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.1.42",
           "buildVersion": "42",
@@ -108,11 +130,11 @@
           "NSLocalNetworkUsageDescription": "Multiplayer finds, hosts and joins games on your Wi-Fi."
         }
       },
-      "version": "0.1.42",
-      "versionDate": "2026-11-17T02:58:24Z",
-      "versionDescription": "New since ios-v0.3, in both apps, Sam FE and Sam SE:\n- Drawing through Metal\n- 120 frames a second\n- LOOK, a speed for looking around by dragging\n- The cheat's LEVEL opens a list of the levels\n- Sound with the phone on silent\n- Fixed: in a network game, a player who joined someone else's game couldn't look around\n- Which build is this?\n- The apps now need iOS 15 or newer\n\nFull notes: https://github.com/sithewok13-dev/SeriousSamClassic/releases/tag/ios-v0.4",
-      "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-v0.4/serioussamse-ios.ipa",
-      "size": 8404903
+      "version": "0.1.43",
+      "versionDate": "2026-12-20T03:27:25Z",
+      "versionDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+      "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussamse-ios.ipa",
+      "size": 8406771
     }
   ],
   "news": []
