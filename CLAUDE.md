@@ -34,19 +34,23 @@ reads everything on a phone.
 
 ## Rules
 
-- **Pushing publishes.** A push to `ios` updates the public `ios-latest` prerelease.
-  Push only reviewed work, when the owner wants a test build. Back up unreviewed work
+- **Pushing publishes.** A push to `ios` updates the public `ios-latest` release,
+  which is the repository's Latest release and the top entry of the AltStore /
+  SideStore source (`altsource.json`): every build goes to everyone (the owner's
+  call, Dec 2026). Push only reviewed work, when the owner wants a build. Back up unreviewed work
   as a patch in the owner's private files repo (that also answers the
   uncommitted-changes stop hook).
 - **Releases:**
+  - Numbered releases are optional; one is Latest until the next push, whose
+    `ios-latest` takes Latest back.
   - `ios-vX.Y` tags, made by a manual run of `ios.yml` on `ios` with input
     `release=<tag>` (`gh workflow run ios.yml --ref ios -f release=<tag>`). Only the
     IPAs in `RELEASE_IPAS` are attached. Commit and push the notes only after the
     owner's go. The notes need
     the exact line `### What's in <tag>`, one line per paragraph or list item, and
     absolute links.
-  - **Before any public release or public text,** build a preview (phone and desktop
-    widths) and wait for the owner's explicit go, such as "Publish ios-v0.3".
+  - **Before a numbered release or other public text** (README, website wording,
+    release notes), build a preview (phone and desktop widths) and wait for the owner's explicit go, such as "Publish ios-v0.3".
   - After publishing, download the IPAs and verify: bundle ids, no game data (only
     the bundled `SE1_10b.gro` and `ModEXT.txt`), the new code present, Latest
     marked, the tag on the built commit.
