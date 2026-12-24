@@ -24,14 +24,14 @@
       ],
       "versions": [
         {
-          "version": "0.1.43",
-          "buildVersion": "43",
-          "marketingVersion": "build 43",
-          "date": "2026-12-20T03:27:25Z",
-          "localizedDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+          "version": "0.1.45",
+          "buildVersion": "45",
+          "marketingVersion": "build 45",
+          "date": "2026-12-24T22:09:38Z",
+          "localizedDescription": "Build 45 · 2026-12-24: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
           "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussam-ios.ipa",
-          "size": 8141369,
-          "sha256": "22b9905912c1fabba466fb11224b74ecd08fdd6c34413027ed4e45f52abd131e",
+          "size": 8140709,
+          "sha256": "df68b46325413e0b2ef0dbb2efc68ea638358c564d1b26cd9b5b9e2c4d6624e0",
           "minOSVersion": "15.0"
         },
         {
@@ -65,11 +65,11 @@
           "NSLocalNetworkUsageDescription": "Multiplayer finds, hosts and joins games on your Wi-Fi."
         }
       },
-      "version": "0.1.43",
-      "versionDate": "2026-12-20T03:27:25Z",
-      "versionDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+      "version": "0.1.45",
+      "versionDate": "2026-12-24T22:09:38Z",
+      "versionDescription": "Build 45 · 2026-12-24: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
       "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussam-ios.ipa",
-      "size": 8141369
+      "size": 8140709
     },
     {
       "name": "Sam SE",
@@ -89,14 +89,14 @@
       ],
       "versions": [
         {
-          "version": "0.1.43",
-          "buildVersion": "43",
-          "marketingVersion": "build 43",
-          "date": "2026-12-20T03:27:25Z",
-          "localizedDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+          "version": "0.1.45",
+          "buildVersion": "45",
+          "marketingVersion": "build 45",
+          "date": "2026-12-24T22:09:38Z",
+          "localizedDescription": "Build 45 · 2026-12-24: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
           "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussamse-ios.ipa",
-          "size": 8406771,
-          "sha256": "8c8f6ed2462e6588bab0bad6860cdc944d0ccb214c32b21bffe293c9fed19aa2",
+          "size": 8405441,
+          "sha256": "bfa58e607677d8f878222467519a1887c5d8bf7097b1127ffc622fa60a284d17",
           "minOSVersion": "15.0"
         },
         {
@@ -130,11 +130,11 @@
           "NSLocalNetworkUsageDescription": "Multiplayer finds, hosts and joins games on your Wi-Fi."
         }
       },
-      "version": "0.1.43",
-      "versionDate": "2026-12-20T03:27:25Z",
-      "versionDescription": "Build 43 · 2026-12-20: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
+      "version": "0.1.45",
+      "versionDate": "2026-12-24T22:09:38Z",
+      "versionDescription": "Build 45 · 2026-12-24: the newest build, rebuilt on every change.\n\nFull guide: https://github.com/sithewok13-dev/SeriousSamClassic/blob/ios/ios/RELEASE_NOTES.md",
       "downloadURL": "https://github.com/sithewok13-dev/SeriousSamClassic/releases/download/ios-latest/serioussamse-ios.ipa",
-      "size": 8406771
+      "size": 8405441
     }
   ],
   "news": []
