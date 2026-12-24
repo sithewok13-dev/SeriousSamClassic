@@ -14,7 +14,10 @@
 #include <EGL/eglext.h>
 #include <EGL/eglext_angle.h>
 
+#include <CoreFoundation/CoreFoundation.h>
 #include <dlfcn.h>
+#include <pthread.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -286,10 +289,36 @@ void IOS_GL_SwapWindow(SDL_Window *pWindow)
   _tCapWait = IOSGL_FrameCap();
 }
 
+// A wait spent in the main run loop, not asleep (from the Raze port's
+// IOS_WaitRunLoop): UIKit hands out the touches as they come and gets the
+// idle moments it needs. In the Raze port a sleeping main thread had
+// touches held back for seconds, up to a minute, then let through all at
+// once. Any wait on the main thread must be this; the last moment (under
+// 0.2 ms) is slept, for the time to be met. Off the main thread (no run
+// loop sources there: it would return at once and spin) it just sleeps.
+static void IOSGL_WaitRunLoop(uint64_t tWait)
+{
+  const uint64_t tUntil = IOSGL_Ns() + tWait;
+  if (pthread_main_np()) {
+    for (;;) {
+      const uint64_t tNow = IOSGL_Ns();
+      if (tNow + 200000ull >= tUntil) break;
+      CFRunLoopRunInMode(kCFRunLoopDefaultMode, (CFTimeInterval)(tUntil - tNow - 100000ull) * 1e-9, true);
+    }
+  }
+  const uint64_t tNow = IOSGL_Ns();
+  if (tNow < tUntil) {
+    const uint64_t tLeft = tUntil - tNow;
+    struct timespec ts = { (time_t)(tLeft / 1000000000ull), (long)(tLeft % 1000000000ull) };
+    nanosleep(&ts, NULL);
+  }
+}
+
 // The tray's FPS at 60 on a 120 Hz screen: the screen is asked for 60, but
 // the game's frames would still come at the screen's 120 (vsync), so they
 // are kept at most 1/60 s apart here, after each swap (the waits save
-// battery). Returns how long it waited.
+// battery). The wait runs the main run loop (IOSGL_WaitRunLoop above).
+// Returns how long it waited.
 extern int IOSTouch_MaxFps(void);
 static uint64_t IOSGL_FrameCap(void)
 {
@@ -305,9 +334,7 @@ static uint64_t IOSGL_FrameCap(void)
   if (tNext == 0 || tNow > tNext + tPeriod) tNext = tNow;
   uint64_t tWaited = 0;
   if (tNow < tNext) {
-    const uint64_t tWait = tNext - tNow;
-    struct timespec ts = { (time_t)(tWait / 1000000000ull), (long)(tWait % 1000000000ull) };
-    nanosleep(&ts, NULL);
+    IOSGL_WaitRunLoop(tNext - tNow);  // (in the run loop: see above)
     tWaited = IOSGL_Ns() - tNow;
   }
   tNext += tPeriod;

@@ -75,7 +75,10 @@ reads everything on a phone.
     toast and a haptic. Remembered.
   - FPS (tray): tap = show/hide the FPS readout; held 0.45 s (ring) = 60 <-> 120
     ("FPS 60", default 60) with a toast and a haptic. Remembered. A display link asks the
-    screen for it, and `IOSGL_FrameCap` in `IOSGL.c` keeps frames 1/60 s apart at 60.
+    screen for it, and `IOSGL_FrameCap` in `IOSGL.c` keeps frames 1/60 s apart at 60,
+    waiting in the main run loop (`IOSGL_WaitRunLoop`), never asleep: a sleeping
+    main thread had UIKit hold touches back for seconds in the Raze port. Any
+    wait on the main thread must do the same.
   - CAMERA (top row): tap = photo, hold 0.5 s = selfie (1/3/5 photos; up to 48 nearest
     enemies posed in frames of their own animations, `IOSSELFIE_MAX_PEOPLE`), slide
     sideways = burst, slide down = Action Freeze, slide up = cinematic burst. The tray's
