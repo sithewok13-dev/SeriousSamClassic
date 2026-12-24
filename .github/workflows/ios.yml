@@ -394,6 +394,25 @@ jobs:
           Sideload one, then copy your own game data into Files > On My iPhone > Sam FE / Sam SE.
         files: out/*.ipa
 
+    # The ios-latest tag to the commit these builds are from: the action only
+    # sets target_commitish when it creates the tag, so the tag had stayed on
+    # upstream's January commit, and the release's "Source code" with it. Only
+    # this one tag is moved (ios-v* release tags never). If GitHub refuses,
+    # a warning: the builds are published all the same.
+    - name: Move the ios-latest tag to this build's commit
+      if: env.RELEASE_TAG == ''
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        SHA: ${{ github.sha }}
+      run: |
+        if gh api -X PATCH "repos/$REPO/git/refs/tags/ios-latest" -f sha="$SHA" -F force=true --jq .object.sha \
+          || gh api -X POST "repos/$REPO/git/refs" -f ref=refs/tags/ios-latest -f sha="$SHA" --jq .object.sha; then
+          echo "ios-latest is on $SHA"
+        else
+          echo "::warning::Couldn't move the ios-latest tag to $SHA: the release's Source code is still the old commit's."
+        fi
+
     # The same runs: the AltStore / SideStore source gets both games' builds
     # at the top, downloading from ios-latest (version and build number: the
     # run's, rising; size, SHA-256, date), committed to ios with GITHUB_TOKEN

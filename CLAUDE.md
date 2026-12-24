@@ -27,7 +27,9 @@ reads everything on a phone.
   player's own actions, so a network game stays in step.
   `ios_app.cmake` sets names, bundle ids and icons. `RELEASE_NOTES.md` is the
   release text and full player guide.
-- **CI:** `.github/workflows/ios.yml` (`RELEASE_IPAS`, `RELEASE_TITLE`).
+- **CI:** `.github/workflows/ios.yml` (`RELEASE_IPAS`, `RELEASE_TITLE`). Each
+  ios-latest publish also moves the `ios-latest` tag to the built commit (its
+  "Source code"); the release's own date stays its first publishing's.
 
 **First, read the house style guide** in the owner's private files repo
 (`docs/HOUSE_STYLE.md`), if you have access. The rules below apply even without it.
