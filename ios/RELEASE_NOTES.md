@@ -387,9 +387,9 @@ The source, *Serious Sam Classic for iPhone*, lists **Sam FE** (The First Encoun
 - The LOOK, SENS, GYRO, FPS, CAMERA and CHEAT-button settings are kept by iOS, not in the app's folder. Photos go to your Photos app (or, without Photos access, to the app's *Screenshots* folder).
 - **If something goes wrong:** `SeriousSam.log` and `Output.log`, directly in the app's folder (next to the `.gro` files), say what the game was doing. Copy them out before you open the app again, because each start empties them. Attach both to a bug report (see *Found a bug?* below).
 
-**Download:** under *Assets* below: `serioussam-ios.ipa` is The First Encounter (Sam FE), and `serioussamse-ios.ipa` is The Second Encounter (Sam SE). The *iOS latest build* prerelease, also on the Releases page, is rebuilt automatically after every code change, before anyone has tried it: use this release.
+**Download:** under *Assets* below: `serioussam-ios.ipa` is The First Encounter (Sam FE), and `serioussamse-ios.ipa` is The Second Encounter (Sam SE). The *iOS latest build*, also on the Releases page, is rebuilt automatically after every code change, so it has the newest fixes.
 
-**Found a bug?** Please report it at https://github.com/sithewok13-dev/SeriousSamClassic/issues and not to the upstream SeriousSamClassic project, and say you're on **ios-v0.4** and which build: hold MENU and it's under the tray, for example *build 41 · Nov 17* (your sideloading tool shows the version as 0.1 and that build number). Attach `SeriousSam.log` and `Output.log` (see *If something goes wrong* above), and say which game, which iPhone and iOS version you have and what you were doing.
+**Found a bug?** Please report it at https://github.com/sithewok13-dev/SeriousSamClassic/issues and not to the upstream SeriousSamClassic project, and say which build you're on: hold MENU and it's under the tray, for example *build 41 · Nov 17* (your sideloading tool shows the version as 0.1 and that build number). Attach `SeriousSam.log` and `Output.log` (see *If something goes wrong* above), and say which game, which iPhone and iOS version you have and what you were doing.
 
 ---
 

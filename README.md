@@ -20,7 +20,7 @@ You need an iPhone with iOS 15 or newer. The apps aren't on the App Store, so yo
 
 Then open the app once (it says *Game data not found*, which is expected) and copy your game files into *Files > On My iPhone > Sam FE* (or *Sam SE*). The [release page](https://github.com/sithewok13-dev/SeriousSamClassic/releases/latest) says exactly which files, step by step, and explains every control.
 
-AltStore here means AltStore Classic; AltStore PAL can't install these apps. The newest test build is the *iOS latest build* on the [releases page](https://github.com/sithewok13-dev/SeriousSamClassic/releases): it's rebuilt after every change, before anyone has tried it.
+AltStore here means AltStore Classic; AltStore PAL can't install these apps. The newest build is the *iOS latest build* on the [releases page](https://github.com/sithewok13-dev/SeriousSamClassic/releases): it's rebuilt after every change, and the source installs it too.
 
 ## Cool features
 
