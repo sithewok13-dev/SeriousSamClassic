@@ -1769,6 +1769,7 @@ static pthread_mutex_t _mxIOSLan = PTHREAD_MUTEX_INITIALIZER;
 static CNetworkSession *_apnsIOSLan[IOSLAN_FOUND];  // found, for the main thread to list
 static INDEX _ctIOSLanFound = 0;
 static BOOL _bIOSLanEnded = FALSE;  // the thread has ended: the main thread says so
+static INDEX _ctIOSLanGames = 0;  // what it found, for the main thread to log (the console isn't thread-safe)
 static void *_IOSLan_Thread(void *pArg);
 #endif
 """, '#include "IOSNet.h"')
@@ -1802,12 +1803,18 @@ static void *_IOSLan_Thread(void *pArg);
     _pNetwork->ga_lhEnumeratedSessions.AddTail(_apnsIOSLan[iFound]->ns_lnNode);
   }
   _ctIOSLanFound = 0;
+  BOOL bIOSLanLog = FALSE;
   if (_bIOSLanEnded) {
     _bIOSLanEnded = FALSE;
+    bIOSLanLog = TRUE;
     _pNetwork->ga_bEnumerationChange = FALSE;
     _pNetwork->ga_strEnumerationStatus = "";
   }
+  const INDEX ctIOSLanGames = _ctIOSLanGames;
   pthread_mutex_unlock(&_mxIOSLan);
+  if (bIOSLanLog) {
+    CPrintF("LAN search: %d addresses asked, %d games found\n", _ctIOSLan, ctIOSLanGames);
+  }
 #endif
 """, "  for (INDEX iFound=0; iFound<_ctIOSLanFound; iFound++) {\n")
     sub(p, "#ifdef PLATFORM_WIN32\nDWORD WINAPI _LocalNet_Thread(LPVOID lpParam) {\n", r"""#if defined(PLATFORM_IOS) || defined(IOS_CAMERA_RIG)
@@ -1841,7 +1848,11 @@ static void _IOSLan_AddServer(char *szReply, const sockaddr_in &sinFrom, DOUBLE 
   }
   CNetworkSession *pns = new CNetworkSession;
   pns->ns_strSession = strSessionName;
-  pns->ns_strAddress = inet_ntoa(sinFrom.sin_addr) + CTString(":") + CTString(0, "%d", ntohs(sinFrom.sin_port) - 1);
+  // (formatted here, not with CTString's PrintF: its buffer is shared, and
+  // this runs on the search's thread)
+  char strAddress[32];
+  snprintf(strAddress, sizeof(strAddress), "%s:%d", inet_ntoa(sinFrom.sin_addr), ntohs(sinFrom.sin_port) - 1);
+  pns->ns_strAddress = strAddress;
   pns->ns_tmPing = tmPing;
   pns->ns_strWorld = strLevel;
   pns->ns_ctPlayers = atoi(strPlayers);
@@ -1947,8 +1958,8 @@ static void *_IOSLan_Thread(void *pArg)
       }
     }
   }
-  CPrintF("LAN search: %d addresses asked, %d games found\n", _ctIOSLan, ctFound);
   pthread_mutex_lock(&_mxIOSLan);
+  _ctIOSLanGames = ctFound;
   _bIOSLanEnded = TRUE;
   _bIOSLanBusy = FALSE;
   pthread_mutex_unlock(&_mxIOSLan);
